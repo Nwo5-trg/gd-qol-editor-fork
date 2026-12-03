@@ -1,0 +1,17 @@
+{
+	"geode": "6.0.0",
+	"gd": {
+		"win": "2.2091",
+		"android": "2.2091",
+		"mac": "2.2091",
+		"ios": "2.2091"
+	},
+	"id": "membercatcousin.qoleditor",
+	"name": "membercatcousin's QOL editor mod",
+	"version": "v0.0.1-alpha",
+	"developer": "membercatcousin",
+	"description": "",
+	"dependencies": {
+		"geode.node-ids": ">=v1.24.1"
+	}
+}
