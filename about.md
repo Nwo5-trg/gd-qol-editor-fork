@@ -14,10 +14,6 @@ Basically if you enable this it just makes a green line ONLY IN THE EDITOR betwe
 - **Free move axis locking:** A feature where you can like have 2 buttons whow up when enabling that let you lock an axis so that you can't move it.
 - **Onion skinning:** A feature where you have a ghost object in the editor that basically where the object will end up being after the trigger affected it. (probs will only work with move and rotate triggers)
 
-## Credits
-
-[credits.md](https://github.com/membercatcousin/gd-qol-editor/blob/stable/credits.md)
-
 ## License
 
 The license is [GPL v3](https://www.gnu.org/licenses/gpl-3.0.en.html).
