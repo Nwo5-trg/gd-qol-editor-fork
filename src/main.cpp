@@ -1,50 +1,81 @@
-#include <Geode/modify/LevelEditorLayer.hpp>
+#include <Geode/modify/EditorUI.hpp>
 #include <Geode/Geode.hpp>
 
 using namespace geode::prelude;
 
-class $modify(MyLevelEditorLayer, LevelEditorLayer) {
+class $modify(MyEditorUI, EditorUI) {
     struct Fields {
-        CCDrawNode* drawNode = nullptr;
+        int lockAxis = 0;
+        CCPoint startTouch = CCPointZero;
+        bool isDragging = false;
     };
 
     $override
-    bool init(GJGameLevel* level, bool p1) {
-        if (!LevelEditorLayer::init(level, p1)) return false;
+    bool ccTouchBegan(CCTouch* touch, CCEvent* event) {
+        if (!m_freeMoveEnabled || !Mod::get()->getSettingValue<bool>("freemove-axis-lock")) {
+            return EditorUI::ccTouchBegan(touch, event);
+        }
 
-        m_fields->drawNode = CCDrawNode::create();
-        m_objectLayer->addChild(m_fields->drawNode, 9999);
+        m_fields->isDragging = true;
+        m_fields->startTouch = touch->getLocation();
+        m_fields->lockAxis = 0;
 
-        return true;
+        return EditorUI::ccTouchBegan(touch, event);
     }
 
     $override
-    void updateEditor(float dt) {
-        LevelEditorLayer::updateEditor(dt);
+    void ccTouchMoved(CCTouch* touch, CCEvent* event) {
+        if (!m_freeMoveEnabled || !m_fields->isDragging || !Mod::get()->getSettingValue<bool>("freemove-axis-lock")) {
+            EditorUI::ccTouchMoved(touch, event);
+            return;
+        }
 
-        if (!m_fields->drawNode) return;
-        m_fields->drawNode->clear();
+        bool shiftHeld = CCDirector::sharedDirector()->getKeyboardDispatcher()->getShiftKeyPressed();
+        if (!shiftHeld) {
+            m_fields->lockAxis = 0;
+            EditorUI::ccTouchMoved(touch, event);
+            return;
+        }
 
-        if (!Mod::get()->getSettingValue<bool>("group-linking")) return;
-        if (!m_objects) return;
+        if (m_fields->lockAxis == 0) {
+            CCPoint diff = touch->getLocation() - m_fields->startTouch;
 
-        for (auto trgNode : CCArrayExt<GameObject*>(m_objects)) {
-            auto effectObj = typeinfo_cast<EffectGameObject*>(trgNode);
-            if (!effectObj || effectObj->m_targetGroupID <= 0) continue;
-
-            int targetGroup = effectObj->m_targetGroupID;
-            CCPoint triggerPos = effectObj->getPosition();
-
-            for (auto obj : CCArrayExt<GameObject*>(m_objects)) {
-                if (obj && obj != effectObj && obj->belongsToGroup(targetGroup)) {
-                    m_fields->drawNode->drawSegment(
-                        triggerPos,
-                        obj->getPosition(),
-                                                    0.6f,
-                                                    ccc4f(0.1f, 1.0f, 0.4f, 0.65f)
-                    );
+            if (std::abs(diff.x) > 4.0f || std::abs(diff.y) > 4.0f) {
+                if (std::abs(diff.x) >= std::abs(diff.y)) {
+                    m_fields->lockAxis = 1;
+                } else {
+                    m_fields->lockAxis = 2;
                 }
             }
         }
+
+        EditorUI::ccTouchMoved(touch, event);
+    }
+
+    $override
+    void ccTouchEnded(CCTouch* touch, CCEvent* event) {
+        m_fields->isDragging = false;
+        m_fields->lockAxis = 0;
+        EditorUI::ccTouchEnded(touch, event);
+    }
+
+    $override
+    void ccTouchCancelled(CCTouch* touch, CCEvent* event) {
+        m_fields->isDragging = false;
+        m_fields->lockAxis = 0;
+        EditorUI::ccTouchCancelled(touch, event);
+    }
+
+    $override
+    void moveObject(GameObject* obj, CCPoint delta) {
+        if (m_freeMoveEnabled && Mod::get()->getSettingValue<bool>("freemove-axis-lock")) {
+            if (m_fields->lockAxis == 1) {
+                delta.y = 0.0f;
+            } else if (m_fields->lockAxis == 2) {
+                delta.x = 0.0f;
+            }
+        }
+
+        EditorUI::moveObject(obj, delta);
     }
 };

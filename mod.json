@@ -10,9 +10,9 @@
 	"developer": "membercatcousin",
 	"description": "",
 	"settings": {
-		"group-linking": {
-		"name": "Group Linking",
-		"description": "Shows a line btween triggers their target group objects.",
+		"freemove-axis-lock": {
+		"name": "FreeMove Axis locking",
+		"description": "Makes you able to lock free move in the x or y axis. (shift + move mouse in the axis)",
 		"type": "bool",
 		"default": true
 		}
