@@ -10,7 +10,6 @@ Basically if you enable this and hit shift and drag in the axis you want to lock
 
 ## Planned features
 
-- **Free move axis locking:** A feature where you can like have 2 buttons whow up when enabling that let you lock an axis so that you can't move it.
 - **Onion skinning:** A feature where you have a ghost object in the editor that basically where the object will end up being after the trigger affected it. (probs will only work with move and rotate triggers)
 
 ## License

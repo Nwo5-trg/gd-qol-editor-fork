@@ -4,19 +4,13 @@ A mod I made because betteredit isn't getting updated anymore, also because i wa
 
 ## Current features
 
-### Group linking
+### FreeMode axis locking
 
-Basically if you enable this it just makes a green line ONLY IN THE EDITOR between a trigger and the target group id.
-
+Basically if you enable this and hit shift and drag in the axis you want to lock to it keeps being locked to that axis when moving until you stop hittng shift.
 
 ## Planned features
 
-- **Free move axis locking:** A feature where you can like have 2 buttons whow up when enabling that let you lock an axis so that you can't move it.
 - **Onion skinning:** A feature where you have a ghost object in the editor that basically where the object will end up being after the trigger affected it. (probs will only work with move and rotate triggers)
-
-## Credits
-
-[credits.md](https://github.com/membercatcousin/gd-qol-editor/blob/stable/credits.md)
 
 ## License
 
