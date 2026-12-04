@@ -5,11 +5,6 @@ using namespace geode::prelude;
 
 class $modify(MyLevelEditorLayer, LevelEditorLayer) {
     struct Fields {
-        ListenerHandle clickListener;
-        ListenerHandle moveListener;
-        CCPoint prevMousePos;
-        bool isPanning = false;
-
         CCDrawNode* drawNode = nullptr;
     };
 
@@ -19,39 +14,6 @@ class $modify(MyLevelEditorLayer, LevelEditorLayer) {
 
         m_fields->drawNode = CCDrawNode::create();
         m_objectLayer->addChild(m_fields->drawNode, 9999);
-
-        m_fields->clickListener = MouseInputEvent().listen([this](MouseInputData& data) {
-            if (!Mod::get()->getSettingValue<bool>("middle-click-pan")) return;
-            if (m_playbackMode == PlaybackMode::Playing) return;
-
-            if (data.button == MouseInputData::Button::Middle) {
-                if (data.action == MouseInputData::Action::Press) {
-                    m_fields->prevMousePos = getMousePos();
-                    m_fields->isPanning = true;
-                } else if (data.action == MouseInputData::Action::Release) {
-                    m_fields->isPanning = false;
-                }
-            }
-        });
-
-        m_fields->moveListener = MouseMoveEvent().listen([this](int32_t x, int32_t y) {
-            if (!m_fields->isPanning) return;
-
-            if (m_playbackMode == PlaybackMode::Playing || !Mod::get()->getSettingValue<bool>("middle-click-pan")) {
-                m_fields->isPanning = false;
-                return;
-            }
-
-            auto mousePos = getMousePos();
-            CCPoint mouseDelta = mousePos - m_fields->prevMousePos;
-            m_fields->prevMousePos = mousePos;
-
-            m_objectLayer->setPosition(m_objectLayer->getPosition() + mouseDelta);
-            m_editorUI->m_swipeStart += mouseDelta;
-
-            m_editorUI->constrainGameLayerPosition(-100, -100);
-            m_editorUI->updateSlider();
-        });
 
         return true;
     }
@@ -78,8 +40,8 @@ class $modify(MyLevelEditorLayer, LevelEditorLayer) {
                     m_fields->drawNode->drawSegment(
                         triggerPos,
                         obj->getPosition(),
-                        0.6f,
-                        ccc4f(0.1f, 1.0f, 0.4f, 0.65f)
+                                                    0.6f,
+                                                    ccc4f(0.1f, 1.0f, 0.4f, 0.65f)
                     );
                 }
             }

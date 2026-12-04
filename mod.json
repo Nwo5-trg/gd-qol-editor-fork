@@ -7,16 +7,10 @@
 	},
 	"id": "membercatcousin.qoleditor",
 	"name": "membercatcousin's QOL editor mod",
-	"version": "v0.1.0-alpha",
+	"version": "v0.1.1-alpha",
 	"developer": "membercatcousin",
 	"description": "",
 	"settings": {
-		"middle-click-pan": {
-			"name": "Middle Click Panning",
-			"description": "Allows panning the editor camera using the middle mouse button.",
-			"type": "bool",
-			"default": true
-		},
 		"group-linking": {
 		"name": "Group Linking",
 		"description": "Shows a line btween triggers their target group objects.",

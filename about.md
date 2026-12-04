@@ -4,10 +4,6 @@ A mod I made because betteredit isn't getting updated anymore, also because i wa
 
 ## Current features
 
-### Middle click panning
-
-You know how you need to disable swipe to pan in the editor? YOU DON'T NEED TO ANYMORE!!! Because if you have middle click panning enabled in the settings you canjust use the middle mouse button to pan.
-
 ### Group linking
 
 Basically if you enable this it just makes a green line ONLY IN THE EDITOR between a trigger and the target group id.
