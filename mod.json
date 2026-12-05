@@ -26,6 +26,6 @@
 	"dependencies": {
 		"geode.node-ids": ">=v1.24.1",
 		"nwo5.silly-api": ">=v3.2.0",
-		"alphalaneous.editor-touch-api": ">=v1.0.0"
+		"alphalaneous.editor-touch-api": ">=v1.0.0-beta.10"
 	}
 }
