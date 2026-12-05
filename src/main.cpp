@@ -108,7 +108,7 @@ class $modify(MyEditorPauseLayer, EditorPauseLayer) {
                 auto selectedObjects = editorUI->getSelectedObjects();
                 auto count = selectedObjects ? selectedObjects->count() : 0;
 
-                auto text = fmt::format("                        Selected Objects: {}", count);
+                auto text = fmt::format("Selected Objects: {}", count);
                 auto label = CCLabelBMFont::create(text.c_str(), "goldFont.fnt");
                 label->setScale(0.5f);
 
@@ -117,6 +117,7 @@ class $modify(MyEditorPauseLayer, EditorPauseLayer) {
 
                     if (auto menu = this->getChildByID("info-menu")) {
                         menu->addChild(label);
+                        menu->updateLayout();
                     }
                 }
             }
