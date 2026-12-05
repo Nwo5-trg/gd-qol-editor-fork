@@ -21,6 +21,12 @@
 			"description": "Makes you able to deselect what you have selected in the editor by pessing Escape",
 			"type": "bool",
 			"default": true
+		},
+		"selected-objects": {
+			"name": "Show selected objects count",
+			"description": "Show selected objects count in the editor pause menu",
+			"type": "bool",
+			"default": true
 		}
 	},
 	"dependencies": {

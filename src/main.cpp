@@ -1,4 +1,5 @@
 #include <Geode/modify/EditorUI.hpp>
+#include <Geode/modify/EditorPauseLayer.hpp>
 #include <Geode/Geode.hpp>
 #include <alphalaneous.editor-touch-api/Events.hpp>
 #include "settings.hpp"
@@ -14,26 +15,45 @@ class $modify(MyEditorUI, EditorUI) {
 
     $override
     bool init(LevelEditorLayer* editorLayer) {
-        if (EditorUI::init(editorLayer)){
-            this->addEventListener(alpha::editor_touch::events::BeginFreeMove(), [this](CCTouch*& touch) {
-                if (settings::freemove_lock) {
-                    auto fields = m_fields.self();
-                    fields->isDragging = true;
-                    fields->startTouch = touch->getLocation();
-                    fields->lockAxis = 0;
-                }
-            });
-
-            this->addEventListener(alpha::editor_touch::events::FinishFreeMove(), [this](CCTouch*&, bool&) {
-                auto fields = m_fields.self();
-                fields->isDragging = false;
-                fields->lockAxis = 0;
-            });
-
-            return true;
-        } else {
+        if (!EditorUI::init(editorLayer)) {
             return false;
         }
+
+        this->addEventListener(
+            alpha::editor_touch::events::BeginFreeMove(),
+                               [this](CCTouch*& touch) {
+                                   if (settings::freemove_lock) {
+                                       auto fields = m_fields.self();
+                                       fields->isDragging = true;
+                                       fields->startTouch = touch->getLocation();
+                                       fields->lockAxis = 0;
+                                   }
+                               }
+        );
+
+        this->addEventListener(
+            alpha::editor_touch::events::FinishFreeMove(),
+                               [this](CCTouch*&, bool&) {
+                                   auto fields = m_fields.self();
+                                   fields->isDragging = false;
+                                   fields->lockAxis = 0;
+                               }
+        );
+
+        return true;
+    }
+
+    $override
+    void keyDown(enumKeyCodes key, double timestamp) {
+        if (key == KEY_Escape && settings::esc_deselect) {
+            bool hasSelection = m_selectedObject || (m_selectedObjects && m_selectedObjects->count() > 0);
+            if (hasSelection) {
+                deselectAll();
+                return;
+            }
+        }
+
+        EditorUI::keyDown(key, timestamp);
     }
 
     $override
@@ -77,3 +97,34 @@ class $modify(MyEditorUI, EditorUI) {
         EditorUI::moveObject(obj, delta);
     }
 };
+
+class $modify(MyEditorPauseLayer, EditorPauseLayer) {
+    $override
+    bool init(LevelEditorLayer* layer) {
+        if (EditorPauseLayer::init(layer) ) {
+            auto editorUI = layer->getChildByType<EditorUI>(0);
+
+            if (editorUI && settings::selected_objects) {
+                auto selectedObjects = editorUI->getSelectedObjects();
+                auto count = selectedObjects ? selectedObjects->count() : 0;
+
+                auto text = fmt::format("                        Selected Objects: {}", count);
+                auto label = CCLabelBMFont::create(text.c_str(), "goldFont.fnt");
+                label->setScale(0.5f);
+
+                if (label) {
+                    label->setID("selected-objects-count");
+
+                    if (auto menu = this->getChildByID("info-menu")) {
+                        menu->addChild(label);
+                    }
+                }
+            }
+
+            return true;
+        } else {
+            return false;
+        }
+    }
+};
+
