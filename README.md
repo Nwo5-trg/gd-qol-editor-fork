@@ -6,7 +6,7 @@ A mod I made because betteredit isn't getting updated anymore, also because i wa
 
 ### FreeMode axis locking
 
-Basically if you enable this and hit shift and drag in the axis you want to lock to it keeps being locked to that axis when moving until you stop hittng shift.
+Basically if you enable this and hit ctrl and drag in the axis you want to lock to it keeps being locked to that axis when moving until you stop hitting ctrl.
 
 ### Escape to deselect
 
@@ -14,7 +14,7 @@ Basically when you enable it you can press esc to deselect what you have selecte
 
 ### Selected objects counter
 
-Basically when you enable it it shows the selected objects count in the editor pause menu below the level lenght.
+Basically when you enable it it shows the selected objects count in the editor pause menu below the level length.
 
 ## Planned features
 
