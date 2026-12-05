@@ -11,13 +11,14 @@
 	"description": "",
 	"settings": {
 		"freemove-axis-lock": {
-		"name": "FreeMove Axis locking",
-		"description": "Makes you able to lock free move in the x or y axis. (shift + move mouse in the axis)",
-		"type": "bool",
-		"default": true
+			"name": "FreeMove Axis locking",
+			"description": "Makes you able to lock free move in the x or y axis. (shift + move mouse in the axis)",
+			"type": "bool",
+			"default": true
 		}
 	},
 	"dependencies": {
-		"geode.node-ids": ">=v1.24.1"
+		"geode.node-ids": ">=v1.24.1",
+		"nwo5.silly-api": ">=v3.2.0"
 	}
 }
