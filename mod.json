@@ -23,7 +23,7 @@
 			"default": true
 		},
 		"selected-objects": {
-			"name": "Show selected objects count",
+			"name": "Show selected objects counter",
 			"description": "Show selected objects count in the editor pause menu",
 			"type": "bool",
 			"default": true
