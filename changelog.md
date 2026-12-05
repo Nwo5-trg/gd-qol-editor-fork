@@ -1,4 +1,5 @@
-# v0.1.0-alpha
+# v0.1.1-alpha
 
-- Added middle click panning.
-- Added group linking.
+- Added freemode axis locking
+- Added escape to deselect
+- Added selected objects counter
