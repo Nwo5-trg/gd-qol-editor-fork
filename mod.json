@@ -8,17 +8,24 @@
 	"name": "membercatcousin's QOL editor mod",
 	"version": "v0.1.1-alpha",
 	"developer": "membercatcousin",
-	"description": "",
+	"description": "A simple quality of life mod for the editor.",
 	"settings": {
 		"freemove-axis-lock": {
 			"name": "FreeMove Axis locking",
 			"description": "Makes you able to lock free move in the x or y axis. (shift + move mouse in the axis)",
 			"type": "bool",
 			"default": true
+		},
+		"esc-deselect": {
+			"name": "Escape to deselect",
+			"description": "Makes you able to deselect what you have selected in the editor by pessing Escape",
+			"type": "bool",
+			"default": true
 		}
 	},
 	"dependencies": {
 		"geode.node-ids": ">=v1.24.1",
-		"nwo5.silly-api": ">=v3.2.0"
+		"nwo5.silly-api": ">=v3.2.0",
+		"alphalaneous.editor-touch-api": ">=v1.0.0"
 	}
 }
