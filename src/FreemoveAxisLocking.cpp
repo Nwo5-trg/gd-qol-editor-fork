@@ -1,5 +1,4 @@
 #include <Geode/modify/EditorUI.hpp>
-#include <Geode/modify/EditorPauseLayer.hpp>
 #include <alphalaneous.alphas-ui-pack/touch/Touch.hpp>
 #include <alphalaneous.editor-touch-api/EditorTouch.hpp>
 #include <alphalaneous.editor-touch-api/Events.hpp>
@@ -72,6 +71,32 @@ class $modify(EditorUI) {
     }
 
     $override
+    void ccTouchMoved(CCTouch* touch, CCEvent* event) {
+        auto fields = m_fields.self();
+
+        if (fields->isDragging && settings::freemove_lock) {
+            bool ctrlHeld = CCDirector::sharedDirector()->getKeyboardDispatcher()->getControlKeyPressed();
+            if (ctrlHeld) {
+                if (fields->lockAxis == 0) {
+                    CCPoint diff = touch->getLocation() - fields->startTouch;
+
+                    if (std::abs(diff.x) > 4.0f || std::abs(diff.y) > 4.0f) {
+                        if (std::abs(diff.x) >= std::abs(diff.y)) {
+                            fields->lockAxis = 1;
+                        } else {
+                            fields->lockAxis = 2;
+                        }
+                    }
+                }
+            } else {
+                fields->lockAxis = 0;
+            }
+        }
+
+        EditorUI::ccTouchMoved(touch, event);
+    }
+
+    $override
     void keyDown(enumKeyCodes key, double timestamp) {
         if (key == KEY_Escape && settings::esc_deselect) {
             if (!selection::empty()) {
@@ -100,27 +125,5 @@ class $modify(EditorUI) {
     }
 };
 
-class $modify(EditorPauseLayer) {
-    $override
-    bool init(LevelEditorLayer* layer) {
-        if (!EditorPauseLayer::init(layer)) {
-            return false;
-        }
 
-        if (!editor::ui() || !settings::selected_objects) {
-            return true;
-        }
-
-        auto label = Label::create(fmt::format("Selected Objects: {}", selection::count()), Font::Gold);
-        label->setID("selected-objects-count"_spr);
-        label->setScale(0.5f);
-
-        if (auto menu = this->getChildByID("info-menu")) {
-            menu->addChild(label);
-            menu->updateLayout();
-        }
-
-        return true;
-    }
-};
 
