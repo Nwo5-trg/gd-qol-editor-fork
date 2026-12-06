@@ -6,7 +6,7 @@
 	},
 	"id": "membercatcousin.qoleditor",
 	"name": "membercatcousin's QOL editor mod",
-	"version": "v0.1.2-alpha",
+	"version": "v0.1.3-alpha",
 	"developer": "membercatcousin",
 	"description": "A simple quality of life mod for the editor.",
 	"settings": {
@@ -29,9 +29,14 @@
 			"default": true
 		}
 	},
+	"tags": ["editor", "enhancement", "utility"],
+	"links": {
+		"source": "https://github.com/membercatcousin/gd-qol-editor/",
+		"communiy": "https://discord.gg/sKpX6T6s9u"
+	},
 	"dependencies": {
 		"geode.node-ids": ">=v1.24.1",
-		"nwo5.silly-api": ">=v3.2.0",
+		"nwo5.silly-api": ">=v3.3.0",
 		"alphalaneous.editor-touch-api": ">=v1.0.0-beta.10",
 		"alphalaneous.alphas-ui-pack": ">=v1.5.0-beta.2"
 	}

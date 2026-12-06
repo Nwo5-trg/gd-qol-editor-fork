@@ -1,3 +1,13 @@
+# v0.1.3-alpha
+
+- Fixed some typos in settings and about/readme.
+- Cleaned up some code.
+- Updated minimum geode version to v6.1.0.
+- Updated minimum SillyAPI version to v3.3.0.
+
+
+i swear bro i didn't make this update as procrastination for other features ;-;
+
 # v0.1.2-alpha
 
 - just some changes to the code. (commit [e9ec4d9](https://github.com/membercatcousin/gd-qol-editor/commit/e9ec4d98146a9a2415dc8a0a33e4396f19e7db2a))
