@@ -8,7 +8,7 @@
 using namespace geode::prelude;
 using namespace nwo5::prelude;
 
-class $modify(EditorUI) {
+class $modify(FreemoveLockAxis, EditorUI) {
     struct Fields {
         int lockAxis = 0;
         CCPoint startTouch = CCPointZero;
