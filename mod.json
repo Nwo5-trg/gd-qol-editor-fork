@@ -32,7 +32,7 @@
 	"tags": ["editor", "enhancement", "utility"],
 	"links": {
 		"source": "https://github.com/membercatcousin/gd-qol-editor/",
-		"communiy": "https://discord.gg/sKpX6T6s9u"
+		"community": "https://discord.gg/sKpX6T6s9u"
 	},
 	"dependencies": {
 		"geode.node-ids": ">=v1.24.1",
