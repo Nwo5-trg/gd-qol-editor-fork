@@ -97,19 +97,6 @@ class $modify(FreemoveLockAxis, EditorUI) {
     }
 
     $override
-    void keyDown(enumKeyCodes key, double timestamp) {
-        if (key == KEY_Escape && settings::esc_deselect) {
-            if (!selection::empty()) {
-                selection::clear(true);
-                editor::update();
-                return;
-            }
-        }
-
-        EditorUI::keyDown(key, timestamp);
-    }
-
-    $override
     void moveObject(GameObject* obj, CCPoint delta) {
         auto fields = m_fields.self();
 
