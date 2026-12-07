@@ -27,6 +27,12 @@
 			"description": "Show selected objects count in the editor pause menu",
 			"type": "bool",
 			"default": true
+		},
+		"right-click-delete": {
+			"name": "Right click to delete",
+			"description": "Delete objects in the editor using the right mouse button",
+			"type": "bool",
+			"default": true
 		}
 	},
 	"tags": ["editor", "enhancement", "utility"],
