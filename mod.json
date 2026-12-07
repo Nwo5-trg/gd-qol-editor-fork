@@ -33,12 +33,23 @@
 			"description": "Delete objects in the editor using the right mouse button",
 			"type": "bool",
 			"default": true
+		},
+		"pause-menu-motd": {
+			"name": "Pause menu message of the day",
+			"description": "Show a message in the editor pause menu",
+			"type": "bool",
+			"default": true
 		}
 	},
 	"tags": ["editor", "enhancement", "utility"],
 	"links": {
 		"source": "https://github.com/membercatcousin/gd-qol-editor/",
 		"community": "https://discord.gg/sKpX6T6s9u"
+	},
+	"resources": {
+		"files": [
+			"resources/motds.txt"
+		]
 	},
 	"dependencies": {
 		"geode.node-ids": ">=v1.24.1",
