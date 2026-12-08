@@ -32,6 +32,8 @@
 			"name": "Right click to delete",
 			"description": "Delete objects in the editor using the right mouse button",
 			"type": "bool",
+			"enable-if": "!(alphalaneous.tinker/CanvasRotate-use-modifier)",
+			"enable-if-description": "Right click to delete conflicts with Tinker's 'Enable Right Click Dragging'",
 			"default": true
 		},
 		"pause-menu-motd": {
