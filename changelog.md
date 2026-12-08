@@ -1,3 +1,7 @@
+# v0.2.1-beta
+
+- Right click to delete now force disables itself if you have Tinker's "Enable Right Click Dragging"  because apparently they conflict.
+
 # v0.2.0-beta
 
 - Added a right click to delete feature.

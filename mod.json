@@ -6,7 +6,7 @@
 	},
 	"id": "membercatcousin.qoleditor",
 	"name": "membercatcousin's QOL editor mod",
-	"version": "v0.2.0-beta",
+	"version": "v0.2.1-beta",
 	"developer": "membercatcousin",
 	"description": "A simple quality of life mod for the editor.",
 	"settings": {
