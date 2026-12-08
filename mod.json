@@ -55,6 +55,6 @@
 		"geode.node-ids": ">=v1.24.1",
 		"nwo5.silly-api": ">=v3.3.1",
 		"alphalaneous.editor-touch-api": ">=v1.0.0-beta.10",
-		"alphalaneous.alphas-ui-pack": ">=v1.5.0-beta.2"
+		"alphalaneous.alphas-ui-pack": ">=v1.5.0-beta.4"
 	}
 }
