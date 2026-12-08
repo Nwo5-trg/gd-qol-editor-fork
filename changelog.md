@@ -1,3 +1,10 @@
+# v0.2.0-beta
+
+- Added a right click to delete feature.
+- Added a pause menu motd feature.
+- Updated minimum alpha's ui pack version to v1.5.0-beta.4.
+- First beta update let's goooooooooo!!!!
+
 # v0.1.3-alpha
 
 - Fixed some typos in settings and about/readme.
