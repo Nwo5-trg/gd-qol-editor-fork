@@ -1,3 +1,8 @@
+# v0.2.2-beta
+
+- Added android support.
+- Fixed right click to delete not adding the deleted blovks to the undo history
+
 # v0.2.1-beta
 
 - Right click to delete now force disables itself if you have Tinker's "Enable Right Click Dragging"  because apparently they conflict.
