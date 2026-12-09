@@ -45,7 +45,7 @@ class $modify(RightClickDeleteUI, EditorUI) {
 
         auto worldPos = m_editorLayer->m_objectLayer->convertToNodeSpace(screenPos);
         if (auto obj = m_editorLayer->objectAtPosition(worldPos)) {
-            this->deleteObject(obj, true);
+            this->deleteObject(obj, false); // for anyone reading the code YES THAT IS SUPPOSED TO BE FALSE bc for some fuckass reason robtop fliped them so now false means that it is in the undo history
         }
     }
 };
