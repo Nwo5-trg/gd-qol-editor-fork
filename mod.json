@@ -13,12 +13,22 @@
 	"settings": {
 		"freemove-axis-lock": {
 			"name": "FreeMove Axis locking",
+			"type": "title",
+			"platforms": ["win", "mac"]
+		},
+		"freemove-axis-lock-enabled": {
+			"name": "FreeMove Axis locking",
 			"description": "Makes you able to lock free move in the x or y axis. (ctrl + move mouse in the axis)",
 			"type": "bool",
 			"platforms": ["win", "mac"],
 			"default": true
 		},
-		"esc-deselect": {
+		"esc-deselect-lock": {
+			"name": "Escape to deselect",
+			"type": "title",
+			"platforms": ["win", "mac"]
+		},
+		"esc-deselect-enabled": {
 			"name": "Escape to deselect",
 			"description": "Makes you able to deselect what you have selected in the editor by pressing Escape",
 			"type": "bool",
@@ -27,11 +37,20 @@
 		},
 		"selected-objects": {
 			"name": "Show selected objects counter",
+			"type": "title"
+		},
+		"selected-objects-enabled": {
+			"name": "Show selected objects counter",
 			"description": "Show selected objects count in the editor pause menu",
 			"type": "bool",
 			"default": true
 		},
 		"right-click-delete": {
+			"name": "Right click to delete",
+			"type": "title",
+			"platforms": ["win", "mac"]
+		},
+		"right-click-delete-enabled": {
 			"name": "Right click to delete",
 			"description": "Delete objects in the editor using the right mouse button",
 			"type": "bool",
@@ -41,6 +60,10 @@
 			"default": true
 		},
 		"pause-menu-motd": {
+			"name": "Pause menu message of the day",
+			"type": "title"
+		},
+		"pause-menu-motd-enabled": {
 			"name": "Pause menu message of the day",
 			"description": "Show a message in the editor pause menu",
 			"type": "bool",
