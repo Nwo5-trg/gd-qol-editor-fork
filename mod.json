@@ -2,7 +2,8 @@
 	"geode": "6.1.0",
 	"gd": {
 		"win": "2.2091",
-		"mac": "2.2091"
+		"mac": "2.2091",
+		"android": "2.2091"
 	},
 	"id": "membercatcousin.qoleditor",
 	"name": "membercatcousin's QOL editor mod",
@@ -14,12 +15,14 @@
 			"name": "FreeMove Axis locking",
 			"description": "Makes you able to lock free move in the x or y axis. (ctrl + move mouse in the axis)",
 			"type": "bool",
+			"platforms": ["win", "mac"],
 			"default": true
 		},
 		"esc-deselect": {
 			"name": "Escape to deselect",
 			"description": "Makes you able to deselect what you have selected in the editor by pressing Escape",
 			"type": "bool",
+			"platforms": ["win", "mac"],
 			"default": true
 		},
 		"selected-objects": {
@@ -32,6 +35,7 @@
 			"name": "Right click to delete",
 			"description": "Delete objects in the editor using the right mouse button",
 			"type": "bool",
+			"platforms": ["win", "mac"],
 			"enable-if": "!(alphalaneous.tinker/CanvasRotate-use-modifier)",
 			"enable-if-description": "Right click to delete conflicts with Tinker's 'Enable Right Click Dragging'",
 			"default": true
