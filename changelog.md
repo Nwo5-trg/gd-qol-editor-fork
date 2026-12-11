@@ -1,7 +1,12 @@
+# v0.2.3-beta
+
+- Made settings look prettier.
+- Fixed a bug where deleting an object with right click while it is selected crashes your game.
+
 # v0.2.2-beta
 
 - Added android support.
-- Fixed right click to delete not adding the deleted blovks to the undo history
+- Fixed right click to delete not adding the deleted blocks to the undo history.
 
 # v0.2.1-beta
 
