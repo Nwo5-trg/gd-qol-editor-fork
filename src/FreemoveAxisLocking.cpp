@@ -75,7 +75,7 @@ class $modify(FreemoveLockAxis, EditorUI) {
         auto fields = m_fields.self();
 
         if (fields->isDragging && settings::freemove_lock) {
-            bool ctrlHeld = CCDirector::sharedDirector()->getKeyboardDispatcher()->getControlKeyPressed();
+            bool ctrlHeld = CCKeyboardDispatcher::get()->getControlKeyPressed();
             if (ctrlHeld) {
                 if (fields->lockAxis == 0) {
                     CCPoint diff = touch->getLocation() - fields->startTouch;
@@ -111,6 +111,3 @@ class $modify(FreemoveLockAxis, EditorUI) {
         EditorUI::moveObject(obj, delta);
     }
 };
-
-
-
